@@ -135,7 +135,11 @@ if blockdiag
     end
 end
 if nargout > 2
-    df=(2-~any(imag(Y)))*(size(b,1)-size(bintcpt,1));
+    if ~diagonly
+        df=(2-~any(imag(Y)))*(size(b,1)-size(bintcpt,1));
+    else
+        df = 2; %Diagonly regresses each column separately
+    end
     pval = 1-chi2cdf(dev,df);
 end
 if nargout > 4
