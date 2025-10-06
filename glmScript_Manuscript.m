@@ -407,10 +407,9 @@ end
 % floor to avoid log10(0) -> Inf
 minp = 1e-12;
 if exist('nPerm','var') && ~isempty(nPerm), minp = 1/(nPerm+1); end
-qq_glm   = max(q_glm,   minp);
-qq_circ  = max(q_circ,  minp);
-qq_phase = max(q_phase, minp);
-
+qq_glm   = max(pval_Parm,   minp);
+qq_circ  = max(pval_circ,  minp);
+qq_phase = max(pval_phase, minp);
 
 % ------------ Scores (higher = more positive evidence) ------------
 score_glm_pos   = -log10(qq_glm(iPos,:));   % 1×Ncoh (positives)
