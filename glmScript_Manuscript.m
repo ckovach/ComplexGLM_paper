@@ -4,6 +4,8 @@
 
 clear; clc; rng(123);
 
+addpath('DBT')
+
 %% ---------- Params ----------
 Fs          = 500;                      % original Fs (Hz)
 resamp      = 2;                       % downsample factor (integer)
