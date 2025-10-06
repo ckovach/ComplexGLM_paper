@@ -95,9 +95,16 @@ AXs_phase = AX .* exp(1i*2*pi*rand([size(AX) 1 nPerm]));
 % Coherence under surrogates: F x nPerm x Ncoh
 coh_surr_circ  = nan(F, nPerm, Ncoh);
 coh_surr_phase = nan(F, nPerm, Ncoh);
-for p = 1:nPerm
-    coh_surr_circ(:, p, :)  = cohfun(AXs_circ(:,:,:,p),  AY);
-    coh_surr_phase(:, p, :) = cohfun(AXs_phase(:,:,:,p), AY);
+% for p = 1:nPerm
+%     coh_surr_circ(:, p, :)  = cohfun(AXs_circ(:,:,:,p),  AY);
+%     coh_surr_phase(:, p, :) = cohfun(AXs_phase(:,:,:,p), AY);
+% end
+fprintf('Computing surrogate data for frequency %i,0');
+fpn = 0;
+for p = 1:length(dbY.frequency)
+    fpn = fprintf([repmat('\b',1,fpn),'%i'],p)-fpn;
+    coh_surr_circ( p,:, :)  = cohfun(AXs_circ(:,p,:,:),  AY(:,p,:)).';
+    coh_surr_phase( p, :,:) = cohfun(AXs_phase(:,p,:,:), AY(:,p,:)).';
 end
 
 % p-values from surrogate tails (broadcast observed F x 1 x Ncoh)
